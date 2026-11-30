@@ -1,0 +1,180 @@
+{
+  "uuid": "e6d1a4db-9cb6-493c-afab-13f1a90da248",
+  "type": 2,
+  "source_hash": "1CB9A5053A8F2A43",
+  "textures": [
+    {
+      "uuid": "776bd136-4692-4b72-9d7d-4817940d237e",
+      "external": "",
+      "cache": "776bd136-4692-4b72-9d7d-4817940d237e.oxpack",
+      "usage": "color"
+    },
+    {
+      "uuid": "9edadb3f-17dd-4407-a55f-e950c818ef12",
+      "external": "",
+      "cache": "9edadb3f-17dd-4407-a55f-e950c818ef12.oxpack",
+      "usage": "normal"
+    },
+    {
+      "uuid": "03e83cd8-ea68-41ac-9551-ae652fd53398",
+      "external": "",
+      "cache": "03e83cd8-ea68-41ac-9551-ae652fd53398.oxpack",
+      "usage": "color"
+    },
+    {
+      "uuid": "7b981df0-465c-4b61-84d0-0522e0928013",
+      "external": "",
+      "cache": "7b981df0-465c-4b61-84d0-0522e0928013.oxpack",
+      "usage": "linear"
+    },
+    {
+      "uuid": "9b536ff4-3e6c-408d-82a7-5c7256c280ca",
+      "external": "",
+      "cache": "9b536ff4-3e6c-408d-82a7-5c7256c280ca.oxpack",
+      "usage": "color"
+    },
+    {
+      "uuid": "62ea6a09-d811-4153-b1d5-896aecff5a7a",
+      "external": "",
+      "cache": "62ea6a09-d811-4153-b1d5-896aecff5a7a.oxpack",
+      "usage": "normal"
+    },
+    {
+      "uuid": "ac74f19f-91fa-4e5b-b91e-1a404596bb44",
+      "external": "",
+      "cache": "ac74f19f-91fa-4e5b-b91e-1a404596bb44.oxpack",
+      "usage": "color"
+    },
+    {
+      "uuid": "6f17d227-b924-4af6-94cb-98c0a8e7667d",
+      "external": "",
+      "cache": "6f17d227-b924-4af6-94cb-98c0a8e7667d.oxpack",
+      "usage": "linear"
+    }
+  ],
+  "materials": [
+    {
+      "uuid": "1b49b252-3ae6-4d90-ae22-42bc955079f3",
+      "sampling_mode": 0,
+      "albedo_color": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "w": 1
+      },
+      "uv_size": {
+        "x": 1,
+        "y": 1
+      },
+      "uv_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "emissive_color": {
+        "x": 2.5,
+        "y": 2.5,
+        "z": 2.5
+      },
+      "roughness_factor": 1,
+      "metallic_factor": 1,
+      "normal_scale": 1,
+      "occlusion_strength": 1,
+      "alpha_mode": 0,
+      "alpha_cutoff": 0.5,
+      "flip_normal_y": false,
+      "double_sided": true,
+      "transmission_factor": 0,
+      "ior": 1.5,
+      "thickness_factor": 0,
+      "attenuation_color": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "attenuation_distance": 0,
+      "shading_model": 0,
+      "water_scatter_color": {
+        "x": 0.02,
+        "y": 0.09,
+        "z": 0.08
+      },
+      "water_flow": {
+        "x": 0.03,
+        "y": 0.01
+      },
+      "water_detail_scale": 0.37,
+      "water_shore_fade": 0.5,
+      "albedo_texture": "03e83cd8-ea68-41ac-9551-ae652fd53398",
+      "normal_texture": "9edadb3f-17dd-4407-a55f-e950c818ef12",
+      "emissive_texture": "776bd136-4692-4b72-9d7d-4817940d237e",
+      "metallic_roughness_texture": "7b981df0-465c-4b61-84d0-0522e0928013",
+      "occlusion_texture": "00000000-0000-0000-0000-000000000000",
+      "transmission_texture": "00000000-0000-0000-0000-000000000000",
+      "thickness_texture": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "uuid": "d13fb2eb-9a26-432d-9786-23b9555f522d",
+      "sampling_mode": 0,
+      "albedo_color": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "w": 1
+      },
+      "uv_size": {
+        "x": 1,
+        "y": 1
+      },
+      "uv_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "emissive_color": {
+        "x": 8,
+        "y": 8,
+        "z": 8
+      },
+      "roughness_factor": 1,
+      "metallic_factor": 1,
+      "normal_scale": 1,
+      "occlusion_strength": 1,
+      "alpha_mode": 0,
+      "alpha_cutoff": 0.5,
+      "flip_normal_y": false,
+      "double_sided": true,
+      "transmission_factor": 0,
+      "ior": 1.5,
+      "thickness_factor": 0,
+      "attenuation_color": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "attenuation_distance": 0,
+      "shading_model": 0,
+      "water_scatter_color": {
+        "x": 0.02,
+        "y": 0.09,
+        "z": 0.08
+      },
+      "water_flow": {
+        "x": 0.03,
+        "y": 0.01
+      },
+      "water_detail_scale": 0.37,
+      "water_shore_fade": 0.5,
+      "albedo_texture": "ac74f19f-91fa-4e5b-b91e-1a404596bb44",
+      "normal_texture": "62ea6a09-d811-4153-b1d5-896aecff5a7a",
+      "emissive_texture": "9b536ff4-3e6c-408d-82a7-5c7256c280ca",
+      "metallic_roughness_texture": "6f17d227-b924-4af6-94cb-98c0a8e7667d",
+      "occlusion_texture": "00000000-0000-0000-0000-000000000000",
+      "transmission_texture": "00000000-0000-0000-0000-000000000000",
+      "thickness_texture": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "skeleton": "e15302ba-8762-44f8-901f-5c1bb0a0356a",
+  "animations": [
+    "0331636a-6d46-4c6d-b295-2fbbae6e6bea",
+    "145faebc-a8e2-4899-9e11-b2136c67019a"
+  ]
+}

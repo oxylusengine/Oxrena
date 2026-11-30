@@ -1,0 +1,94 @@
+{
+  "uuid": "deba367d-4245-430c-9d35-a626357c90ea",
+  "type": 2,
+  "source_hash": "C1012C80A567BDC3",
+  "textures": [
+    {
+      "uuid": "b45438df-7795-4c23-a110-b982458d0ca6",
+      "external": "",
+      "cache": "b45438df-7795-4c23-a110-b982458d0ca6.oxpack",
+      "usage": "color"
+    },
+    {
+      "uuid": "73476bd6-a6ac-44f1-87cb-6cf5de1b1ff9",
+      "external": "",
+      "cache": "73476bd6-a6ac-44f1-87cb-6cf5de1b1ff9.oxpack",
+      "usage": "normal"
+    },
+    {
+      "uuid": "e255dbed-441c-4d7a-bf5a-71b505bd37ee",
+      "external": "",
+      "cache": "e255dbed-441c-4d7a-bf5a-71b505bd37ee.oxpack",
+      "usage": "color"
+    },
+    {
+      "uuid": "592e5e72-6e3f-4150-a130-cbc6bdd6a25a",
+      "external": "",
+      "cache": "592e5e72-6e3f-4150-a130-cbc6bdd6a25a.oxpack",
+      "usage": "linear"
+    }
+  ],
+  "materials": [
+    {
+      "uuid": "18be64a5-c5a0-44b9-b25b-ae02aa9aedd3",
+      "sampling_mode": 0,
+      "albedo_color": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "w": 1
+      },
+      "uv_size": {
+        "x": 1,
+        "y": 1
+      },
+      "uv_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "emissive_color": {
+        "x": 7,
+        "y": 7,
+        "z": 7
+      },
+      "roughness_factor": 1,
+      "metallic_factor": 1,
+      "normal_scale": 1,
+      "occlusion_strength": 1,
+      "alpha_mode": 0,
+      "alpha_cutoff": 0.5,
+      "flip_normal_y": false,
+      "double_sided": true,
+      "transmission_factor": 0,
+      "ior": 1.5,
+      "thickness_factor": 0,
+      "attenuation_color": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "attenuation_distance": 0,
+      "shading_model": 0,
+      "water_scatter_color": {
+        "x": 0.02,
+        "y": 0.09,
+        "z": 0.08
+      },
+      "water_flow": {
+        "x": 0.03,
+        "y": 0.01
+      },
+      "water_detail_scale": 0.37,
+      "water_shore_fade": 0.5,
+      "albedo_texture": "e255dbed-441c-4d7a-bf5a-71b505bd37ee",
+      "normal_texture": "73476bd6-a6ac-44f1-87cb-6cf5de1b1ff9",
+      "emissive_texture": "b45438df-7795-4c23-a110-b982458d0ca6",
+      "metallic_roughness_texture": "592e5e72-6e3f-4150-a130-cbc6bdd6a25a",
+      "occlusion_texture": "00000000-0000-0000-0000-000000000000",
+      "transmission_texture": "00000000-0000-0000-0000-000000000000",
+      "thickness_texture": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "skeleton": "00000000-0000-0000-0000-000000000000",
+  "animations": []
+}

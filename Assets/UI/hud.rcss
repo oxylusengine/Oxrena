@@ -1,0 +1,611 @@
+/* the in-match hud, same liturgy as the menu: hairline void cyan, engraved mono labels, one crimson for blood */
+
+body, div, span {
+	display: block;
+}
+
+span {
+	display: inline;
+}
+
+body {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	font-family: "Fira Sans";
+	font-size: 16dp;
+	color: #e8ecf4;
+	pointer-events: none;
+}
+
+.mono {
+	font-family: "Fira Mono";
+}
+
+.label {
+	font-family: "Fira Mono";
+	font-size: 11dp;
+	letter-spacing: 4dp;
+	color: #8a94a6;
+	text-transform: uppercase;
+}
+
+.hidden {
+	display: none;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* damage: stacked translucent frames stand in for a gradient vignette, the renderer has no shaders for one */
+
+#vignette {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+}
+
+.vframe {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	border-color: #b4001e30;
+}
+
+#vframe-1 { border-width: 22dp; }
+#vframe-2 { border-width: 48dp; }
+#vframe-3 { border-width: 84dp; }
+#vframe-4 { border-width: 130dp; border-color: #b4001e1c; }
+
+/* incoming fire: a chevron on a ring around the crosshair, rotated toward the shooter */
+.indicator {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 34dp;
+	height: 10dp;
+	margin-left: -17dp;
+	margin-top: -5dp;
+	background-color: #ff1e38e6;
+	transform-origin: 50% 50%;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* crosshair: four hairlines and a dot, the gap breathes with spread */
+
+.cross {
+	position: absolute;
+	background-color: #f2f6ff;
+	border: 1dp #00000080;
+}
+
+.cross.h {
+	width: 11dp;
+	height: 2dp;
+}
+
+.cross.v {
+	width: 2dp;
+	height: 11dp;
+}
+
+#cross-dot {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 2dp;
+	height: 2dp;
+	margin-left: -1dp;
+	margin-top: -1dp;
+	background-color: #00f0ff;
+}
+
+.hit {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 12dp;
+	height: 2dp;
+	margin-left: -6dp;
+	margin-top: -1dp;
+	background-color: #ffffff;
+	transform-origin: 50% 50%;
+}
+
+#hit-marker.kill .hit {
+	background-color: #ff1e38;
+	height: 3dp;
+}
+
+#hit-marker.blocked .hit {
+	background-color: #8a94a6;
+}
+
+/* spawn protection: a cyan seal under the crosshair */
+#protection {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 220dp;
+	margin-left: -110dp;
+	margin-top: 70dp;
+	text-align: center;
+}
+
+#protection .label {
+	color: #00f0ff;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* shared bars */
+
+.track {
+	position: relative;
+	height: 4dp;
+	background-color: #ffffff14;
+}
+
+.fill {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	width: 0%;
+	background-color: #00f0ff;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* vitals, bottom left */
+
+#vitals {
+	position: absolute;
+	left: 44dp;
+	bottom: 34dp;
+	width: 330dp;
+	padding: 12dp 16dp 14dp 18dp;
+	border-left: 2dp #00f0ff;
+	background-color: #04060b8c;
+}
+
+.vital-row {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-end;
+}
+
+.vital {
+	margin-right: 34dp;
+}
+
+.vital-number {
+	font-weight: bold;
+	font-size: 46dp;
+	line-height: 46dp;
+	letter-spacing: 2dp;
+}
+
+#health-number.low {
+	color: #ff3a4e;
+}
+
+#armor-block .vital-number {
+	color: #ffb347;
+}
+
+#armor-block .label {
+	color: #b98a4a;
+}
+
+#health-track {
+	margin-top: 10dp;
+	height: 6dp;
+}
+
+#health-fill {
+	background-color: #e8ecf4;
+}
+
+#health-fill.low {
+	background-color: #ff1e38;
+}
+
+#armor-track {
+	margin-top: 4dp;
+	height: 3dp;
+}
+
+#armor-fill {
+	background-color: #ffb347;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* armament, bottom right */
+
+#armament {
+	position: absolute;
+	right: 44dp;
+	bottom: 34dp;
+	width: 300dp;
+	padding: 12dp 18dp 14dp 16dp;
+	border-right: 2dp #00f0ff;
+	background-color: #04060b8c;
+	text-align: right;
+}
+
+#weapon-name {
+	color: #9aa3b5;
+}
+
+#ammo-line {
+	margin-top: 4dp;
+}
+
+#ammo-number {
+	font-weight: bold;
+	font-size: 52dp;
+	line-height: 54dp;
+	letter-spacing: 2dp;
+}
+
+#ammo-number.low {
+	color: #ff5c6e;
+}
+
+#ammo-reserve {
+	font-family: "Fira Mono";
+	font-size: 18dp;
+	color: #6c768a;
+}
+
+#status {
+	margin-top: 8dp;
+}
+
+#status-label {
+	font-family: "Fira Mono";
+	font-size: 12dp;
+	letter-spacing: 3dp;
+	color: #ffd45a;
+	text-transform: uppercase;
+	height: 16dp;
+}
+
+#status-track {
+	margin-top: 4dp;
+}
+
+#status-fill.reload {
+	background-color: #ffd45a;
+}
+
+#status-fill.cool {
+	background-color: #78c8e6;
+}
+
+#status-fill.hot {
+	background-color: #ff8c00;
+}
+
+#status-fill.overheat {
+	background-color: #ff1e38;
+}
+
+#ammo-toast {
+	position: absolute;
+	right: 0;
+	top: -40dp;
+	font-family: "Fira Mono";
+	font-size: 18dp;
+	letter-spacing: 2dp;
+	color: #7dffa0;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* the weapon rail, bottom centre */
+
+#rail {
+	position: absolute;
+	left: 50%;
+	bottom: 34dp;
+	width: 640dp;
+	margin-left: -320dp;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+}
+
+.slot {
+	width: 82dp;
+	height: 36dp;
+	margin: 0 3dp;
+	padding-top: 4dp;
+	border-top: 2dp #ffffff12;
+	text-align: center;
+	opacity: 0.28;
+}
+
+.slot.owned {
+	opacity: 0.85;
+}
+
+.slot.current {
+	opacity: 1;
+	border-top: 2dp #00f0ff;
+	background-color: #00f0ff14;
+}
+
+.slot-number {
+	font-family: "Fira Mono";
+	font-size: 10dp;
+	color: #00f0ffb0;
+}
+
+.slot-name {
+	font-family: "Fira Mono";
+	font-size: 11dp;
+	letter-spacing: 2dp;
+	color: #c9cfdb;
+}
+
+.slot.current .slot-name {
+	color: #ffffff;
+}
+
+#speed {
+	position: absolute;
+	left: 50%;
+	bottom: 84dp;
+	width: 200dp;
+	margin-left: -100dp;
+	text-align: center;
+	font-family: "Fira Mono";
+	font-size: 15dp;
+	letter-spacing: 3dp;
+	color: #c9d4ead9;
+}
+
+#hint {
+	position: absolute;
+	left: 50%;
+	bottom: 116dp;
+	width: 900dp;
+	margin-left: -450dp;
+	text-align: center;
+	font-family: "Fira Mono";
+	font-size: 13dp;
+	letter-spacing: 2dp;
+	color: #c9cfdb;
+}
+
+#pickup-toast {
+	position: absolute;
+	left: 50%;
+	bottom: 146dp;
+	width: 600dp;
+	margin-left: -300dp;
+	text-align: center;
+	font-weight: bold;
+	font-size: 20dp;
+	letter-spacing: 6dp;
+	color: #ffd45a;
+	text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* score, top centre: two numerals flanking a diamond */
+
+#score {
+	position: absolute;
+	left: 50%;
+	top: 18dp;
+	width: 520dp;
+	margin-left: -260dp;
+	text-align: center;
+}
+
+#score-line {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+}
+
+.side {
+	width: 180dp;
+}
+
+.side-name {
+	font-family: "Fira Mono";
+	font-size: 11dp;
+	letter-spacing: 4dp;
+	color: #8a94a6;
+	text-transform: uppercase;
+}
+
+.side-number {
+	font-weight: bold;
+	font-size: 40dp;
+	line-height: 42dp;
+}
+
+#side-you .side-number {
+	color: #00f0ff;
+}
+
+#score-gem {
+	width: 10dp;
+	height: 10dp;
+	margin: 0 20dp;
+	border: 1dp #00f0ff;
+	transform: rotate(45deg);
+}
+
+#score-sub {
+	margin-top: 4dp;
+}
+
+#ping {
+	position: absolute;
+	left: 20dp;
+	top: 16dp;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* kill feed, top right */
+
+#feed {
+	position: absolute;
+	right: 24dp;
+	top: 20dp;
+	width: 420dp;
+}
+
+.feed-row {
+	margin-bottom: 6dp;
+	padding: 5dp 12dp;
+	text-align: right;
+	font-size: 15dp;
+	background-color: #04060b9c;
+	border-right: 2dp #ff1e38;
+}
+
+.feed-row.mine {
+	border-right: 2dp #00f0ff;
+	color: #c9fbff;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* name tags over remote bearers */
+
+.tag {
+	position: absolute;
+	width: 220dp;
+	margin-left: -110dp;
+	text-align: center;
+	font-family: "Fira Mono";
+	font-size: 13dp;
+	letter-spacing: 2dp;
+	color: #ffd6a0;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* banners */
+
+#death {
+	position: absolute;
+	left: 0;
+	top: 56%;
+	width: 100%;
+	text-align: center;
+}
+
+#death-text {
+	font-weight: bold;
+	font-size: 34dp;
+	letter-spacing: 10dp;
+	color: #e8ecf4;
+	text-transform: uppercase;
+}
+
+#round-over {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #03050ab8;
+	text-align: center;
+}
+
+#round-inner {
+	position: absolute;
+	left: 0;
+	top: 30%;
+	width: 100%;
+}
+
+#round-title {
+	font-weight: bold;
+	font-size: 110dp;
+	line-height: 112dp;
+	letter-spacing: 26dp;
+	text-transform: uppercase;
+}
+
+#round-over.victory #round-title {
+	color: #00f0ff;
+}
+
+#round-over.defeat #round-title {
+	color: #ff1e38;
+}
+
+#round-rule {
+	width: 420dp;
+	height: 1dp;
+	margin: 18dp auto 18dp auto;
+	background-color: #ffffff30;
+}
+
+#round-result {
+	font-weight: bold;
+	font-size: 30dp;
+	letter-spacing: 6dp;
+}
+
+#round-prompt {
+	margin-top: 22dp;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* scoreboard: the codex again, as a ledger */
+
+#board {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 640dp;
+	margin-left: -320dp;
+	transform: translateY(-50%);
+	padding: 20dp 26dp 18dp 26dp;
+	background-color: #090c13f0;
+	border: 1dp #1e2430;
+	border-left: 2dp #00f0ff;
+}
+
+#board-title {
+	font-weight: bold;
+	font-size: 24dp;
+	letter-spacing: 8dp;
+	text-transform: uppercase;
+	margin: 4dp 0 14dp 0;
+}
+
+.board-row {
+	display: flex;
+	flex-direction: row;
+	height: 30dp;
+	align-items: center;
+	border-bottom: 1dp #141924;
+	font-family: "Fira Mono";
+	font-size: 15dp;
+}
+
+.board-row.head {
+	font-size: 11dp;
+	letter-spacing: 3dp;
+	color: #6c768a;
+}
+
+.board-row.me {
+	background-color: #00f0ff14;
+	color: #9ffaff;
+}
+
+.c-rank { width: 40dp; }
+.c-name { flex: 1; }
+.c-num { width: 90dp; text-align: right; }

@@ -1,0 +1,174 @@
+<rml>
+<head>
+	<title>Solar Crypt</title>
+	<link type="text/rcss" href="menu.rcss"/>
+</head>
+<body>
+	<div id="band-1" class="band"/><div id="band-2" class="band"/><div id="band-3" class="band"/><div id="band-4" class="band"/><div id="band-5" class="band"/><div id="band-6" class="band"/><div id="band-7" class="band"/><div id="band-8" class="band"/><div id="band-9" class="band"/><div id="band-10" class="band"/><div id="band-11" class="band"/><div id="band-12" class="band"/><div id="band-13" class="band"/><div id="band-14" class="band"/>
+	<div id="dim"/>
+	<div id="rail"/>
+	<div id="rail-glow"/>
+	<div id="rail-node"/>
+
+	<div id="column">
+		<div class="eyebrow">void arena // oxylus</div>
+		<div id="title">Solar<span class="second">Crypt</span></div>
+		<div class="tagline">the sun is dead. the crypt remembers.</div>
+		<div class="sigil"><div class="line"/><div class="gem"/></div>
+
+		<div id="screen_main" class="screen">
+			<div class="field">
+				<div class="field-label">bearer</div>
+				<input id="name_input" type="text" maxlength="23" value="Player"/>
+			</div>
+			<div class="field-label">arena</div>
+			<div class="cards">
+				<div id="card_solar" class="card" action="map_solar">
+					<div class="card-title">Solar Crypt</div>
+					<div class="card-sub">obsidian halls</div>
+				</div>
+				<div id="card_hell" class="card" action="map_hell">
+					<div class="card-title">Hell's Gate</div>
+					<div id="card_hell_sub" class="card-sub">rusted descent</div>
+				</div>
+			</div>
+			<div class="gap"/>
+			<div class="item primary" action="play_bot"><span class="num">01</span><span class="label">Play vs Bot</span><span class="hint">duel the hollow one</span></div>
+			<div class="item" action="host_setup"><span class="num">02</span><span class="label">Host LAN</span><span class="hint">open the gate</span></div>
+			<div class="item" action="join_screen"><span class="num">03</span><span class="label">Join LAN</span><span class="hint">answer a call</span></div>
+			<div class="item" action="settings"><span class="num">04</span><span class="label">Settings</span><span class="hint">sight, hand, echo</span></div>
+			<div class="item danger" action="quit"><span class="num">05</span><span class="label">Quit</span><span class="hint">return to silence</span></div>
+		</div>
+
+		<div id="screen_host_setup" class="screen">
+			<div class="screen-label">host // rite of the match</div>
+			<div class="toggle-row">
+				<div id="toggle_duel" class="toggle" action="game_duel">Duel</div>
+				<div id="toggle_ffa" class="toggle" action="game_ffa">Free for all</div>
+			</div>
+			<div id="duel_note" class="note">two bearers, first to ten frags</div>
+			<div id="ffa_options">
+				<div class="field-label">bearers</div>
+				<div class="slider-row"><input id="players_slider" type="range" min="2" max="8" step="1" value="8"/><div id="players_value" class="value">8</div></div>
+				<div class="field-label">frag limit</div>
+				<div class="slider-row"><input id="frags_slider" type="range" min="1" max="100" step="1" value="20"/><div id="frags_value" class="value">20</div></div>
+				<div class="field-label">time limit, 0 for none</div>
+				<div class="slider-row"><input id="time_slider" type="range" min="0" max="60" step="1" value="10"/><div id="time_value" class="value">10m</div></div>
+				<div class="gap"/>
+			</div>
+			<div class="field">
+				<div class="field-label">port</div>
+				<input id="host_port_input" type="text" maxlength="5" value="27960"/>
+			</div>
+			<div class="item small primary" action="start_host"><span class="num">&gt;</span><span class="label">Start hosting</span></div>
+			<div class="item small" action="back"><span class="num">&lt;</span><span class="label">Back</span></div>
+		</div>
+
+		<div id="screen_hosting" class="screen">
+			<div id="hosting_status" class="status">Waiting for bearers</div>
+			<div class="note">tell the others to join one of these addresses. if windows asks, allow the game on private networks</div>
+			<div id="hosting_addresses" class="listing"/>
+			<div class="field-label">bearers</div>
+			<div id="hosting_players" class="listing"/>
+			<div id="start_match_item" class="item small primary" action="start_match"><span class="num">&gt;</span><span class="label">Start match</span></div>
+			<div class="item small danger" action="cancel_host"><span class="num">x</span><span class="label">Cancel</span></div>
+		</div>
+
+		<div id="screen_join" class="screen">
+			<div class="screen-label">join // answer a call</div>
+			<div class="field">
+				<div class="field-label">host address</div>
+				<input id="address_input" type="text" maxlength="63" value=""/>
+			</div>
+			<div class="field">
+				<div class="field-label">port</div>
+				<input id="join_port_input" type="text" maxlength="5" value="27960"/>
+			</div>
+			<div class="item small primary" action="connect"><span class="num">&gt;</span><span class="label">Connect</span></div>
+			<div class="item small" action="back"><span class="num">&lt;</span><span class="label">Back</span></div>
+		</div>
+
+		<div id="screen_connecting" class="screen">
+			<div id="connecting_text" class="status">Connecting</div>
+			<div class="item small danger" action="cancel_join"><span class="num">x</span><span class="label">Cancel</span></div>
+		</div>
+
+		<div id="screen_lobby" class="screen">
+			<div class="status">Waiting for the host</div>
+			<div class="field-label">bearers</div>
+			<div id="lobby_players" class="listing"/>
+			<div class="item small danger" action="leave_lobby"><span class="num">x</span><span class="label">Leave</span></div>
+		</div>
+
+		<div id="screen_pause" class="screen">
+			<div class="screen-label">the rite is held</div>
+			<div id="pause_ping" class="note"/>
+			<div class="item primary" action="resume"><span class="num">01</span><span class="label">Resume</span></div>
+			<div class="item" action="settings"><span class="num">02</span><span class="label">Settings</span></div>
+			<div class="item" action="leave_match"><span class="num">03</span><span class="label">Leave match</span></div>
+			<div class="item danger" action="quit"><span class="num">04</span><span class="label">Quit</span></div>
+		</div>
+
+		<div id="screen_error" class="screen">
+			<div class="screen-label">the link is severed</div>
+			<div id="error_text" class="error-text"/>
+			<div class="item small primary" action="error_back"><span class="num">&lt;</span><span class="label">Back</span></div>
+		</div>
+	</div>
+
+	<div id="codex">
+		<div class="corner tl"/><div class="corner tr"/><div class="corner bl"/><div class="corner br"/>
+		<div id="codex-head">
+			<div class="eyebrow">codex of the bearer</div>
+			<div id="codex-title">Settings</div>
+		</div>
+		<div id="codex-body">
+			<div class="section">
+				<div class="section-head"><div class="numeral">I</div><div class="section-name">Sight</div><div class="section-sub">field of view</div></div>
+				<div class="row">
+					<div class="row-label">Horizontal FOV</div>
+					<input id="fov_slider" type="range" min="90" max="120" step="1" value="110"/>
+					<div id="fov_value" class="value">110</div>
+				</div>
+			</div>
+
+			<div class="section">
+				<div class="section-head"><div class="numeral">II</div><div class="section-name">Hand</div><div class="section-sub">aim and keys, esc cancels a rebind</div></div>
+				<div class="row">
+					<div class="row-label">Sensitivity</div>
+					<input id="sens_slider" type="range" min="0.1" max="3.0" step="0.05" value="1.0"/>
+					<div id="sens_value" class="value">1.00</div>
+				</div>
+				<div id="binds" class="binds"/>
+			</div>
+
+			<div class="section">
+				<div class="section-head"><div class="numeral">III</div><div class="section-name">Echo</div><div class="section-sub">sound</div></div>
+				<div class="row">
+					<div class="row-label">Master</div>
+					<input id="master_slider" type="range" min="0" max="100" step="1" value="100"/>
+					<div id="master_value" class="value">100</div>
+				</div>
+				<div class="row">
+					<div class="row-label">Effects</div>
+					<input id="sfx_slider" type="range" min="0" max="100" step="1" value="100"/>
+					<div id="sfx_value" class="value">100</div>
+				</div>
+				<div class="row">
+					<div class="row-label">Hit and kill sounds</div>
+					<input id="hits_check" class="row-check" type="checkbox" checked=""/>
+				</div>
+			</div>
+		</div>
+		<div id="codex-foot">
+			<div class="foot-note">changes apply as you move them</div>
+			<div class="foot-buttons">
+				<div class="button danger" action="reset_settings">Reset</div>
+				<div class="button primary" action="close_settings">Back</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="footer">oxylus engine // void arena build</div>
+</body>
+</rml>

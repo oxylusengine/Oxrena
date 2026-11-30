@@ -1,0 +1,85 @@
+<rml>
+<head>
+	<title>Hud</title>
+	<link type="text/rcss" href="hud.rcss"/>
+</head>
+<body>
+	<div id="vignette">
+		<div id="vframe-1" class="vframe"/><div id="vframe-2" class="vframe"/><div id="vframe-3" class="vframe"/><div id="vframe-4" class="vframe"/>
+	</div>
+	<div id="indicators"/>
+
+	<div id="crosshair">
+		<div id="cross-l" class="cross h"/><div id="cross-r" class="cross h"/>
+		<div id="cross-u" class="cross v"/><div id="cross-d" class="cross v"/>
+		<div id="cross-dot"/>
+	</div>
+	<div id="hit-marker">
+		<div id="hit-1" class="hit"/><div id="hit-2" class="hit"/><div id="hit-3" class="hit"/><div id="hit-4" class="hit"/>
+	</div>
+	<div id="protection">
+		<div class="label">spawn sanctified</div>
+		<div class="track" style="margin-top: 6dp;"><div id="protection-fill" class="fill"/></div>
+	</div>
+
+	<div id="tags"/>
+
+	<div id="score">
+		<div id="score-line">
+			<div id="side-you" class="side"><div class="side-name">you</div><div id="score-you" class="side-number">0</div></div>
+			<div id="score-gem"/>
+			<div id="side-them" class="side"><div id="score-them-name" class="side-name">bot</div><div id="score-them" class="side-number">0</div></div>
+		</div>
+		<div id="score-sub" class="label">first to 10</div>
+	</div>
+	<div id="ping" class="label"/>
+	<div id="feed"/>
+
+	<div id="vitals">
+		<div class="vital-row">
+			<div class="vital">
+				<div id="health-number" class="vital-number">100</div>
+				<div class="label">vita</div>
+			</div>
+			<div id="armor-block" class="vital">
+				<div id="armor-number" class="vital-number">0</div>
+				<div class="label">aegis</div>
+			</div>
+		</div>
+		<div id="health-track" class="track"><div id="health-fill" class="fill"/></div>
+		<div id="armor-track" class="track"><div id="armor-fill" class="fill"/></div>
+	</div>
+
+	<div id="armament">
+		<div id="ammo-toast"/>
+		<div id="weapon-name" class="label">void repeater</div>
+		<div id="ammo-line"><span id="ammo-number">30</span> <span id="ammo-reserve">/ 120</span></div>
+		<div id="status">
+			<div id="status-label"/>
+			<div id="status-track" class="track"><div id="status-fill" class="fill"/></div>
+		</div>
+	</div>
+
+	<div id="speed">0 UPS</div>
+	<div id="rail"/>
+	<div id="pickup-toast"/>
+	<div id="hint">wasd move   space jump   lmb fire   r reload / vent   1-7 weapons   esc menu</div>
+
+	<div id="death"><div id="death-text"/></div>
+
+	<div id="round-over">
+		<div id="round-inner">
+			<div id="round-title"/>
+			<div id="round-rule"/>
+			<div id="round-result"/>
+			<div id="round-prompt" class="label"/>
+		</div>
+	</div>
+
+	<div id="board">
+		<div class="label">ledger of the rite</div>
+		<div id="board-title">Standings</div>
+		<div id="board-rows"/>
+	</div>
+</body>
+</rml>

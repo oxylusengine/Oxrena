@@ -1,0 +1,788 @@
+/* obsidian liturgy: a brutalist reliquary over the live arena. cold void cyan for life, a single crimson for danger */
+
+body, div, p, span, h1, h2, h3, label {
+	display: block;
+}
+
+span, label {
+	display: inline;
+}
+
+body {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	font-family: "Fira Sans";
+	font-weight: normal;
+	font-size: 16dp;
+	color: #c9cfdb;
+}
+
+.mono {
+	font-family: "Fira Mono";
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* the veil: a sideways shadow on the title screen, a full dim while a match is paused */
+
+/* the renderer has no gradient shaders, so the shadow is thin layers all anchored at the left edge: they stack to a
+   deep shade behind the column and thin out step by step to the right, no two edges ever meet */
+.band {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	background-color: #04060b26;
+}
+
+#band-1 { width: 30.0%; }
+#band-2 { width: 33.0%; }
+#band-3 { width: 36.0%; }
+#band-4 { width: 39.0%; }
+#band-5 { width: 42.0%; }
+#band-6 { width: 45.0%; }
+#band-7 { width: 48.0%; }
+#band-8 { width: 51.0%; }
+#band-9 { width: 54.0%; }
+#band-10 { width: 57.0%; }
+#band-11 { width: 60.0%; }
+#band-12 { width: 63.0%; }
+#band-13 { width: 66.0%; }
+#band-14 { width: 69.0%; }
+
+#dim {
+	display: none;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #03050aa8;
+}
+
+body.in-match #dim {
+	display: block;
+}
+
+/* the rail: one hairline of void light down the left edge, brighter where the menu lives */
+
+#rail {
+	position: absolute;
+	left: 64dp;
+	top: 0;
+	width: 1dp;
+	height: 100%;
+	background-color: #00f0ff26;
+}
+
+#rail-glow {
+	position: absolute;
+	left: 63dp;
+	top: 38%;
+	width: 3dp;
+	height: 24%;
+	background-color: #00f0ff8c;
+}
+
+#rail-node {
+	position: absolute;
+	left: 59dp;
+	top: 50%;
+	width: 11dp;
+	height: 11dp;
+	margin-top: -5dp;
+	background-color: #04060b;
+	border: 1dp #00f0ff;
+	transform: rotate(45deg);
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* the column */
+
+#column {
+	position: absolute;
+	left: 104dp;
+	top: 0;
+	width: 470dp;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.eyebrow {
+	font-family: "Fira Mono";
+	font-size: 12dp;
+	letter-spacing: 5dp;
+	color: #00f0ffb0;
+	text-transform: uppercase;
+}
+
+#title {
+	margin-top: 10dp;
+	font-weight: bold;
+	font-size: 92dp;
+	line-height: 84dp;
+	letter-spacing: 14dp;
+	color: #e8ecf4;
+	text-transform: uppercase;
+}
+
+#title .second {
+	display: block;
+	color: #8a94a6;
+}
+
+.tagline {
+	margin-top: 14dp;
+	font-size: 15dp;
+	color: #7c8598;
+	letter-spacing: 1dp;
+}
+
+.sigil {
+	position: relative;
+	margin: 26dp 0 22dp 0;
+	height: 11dp;
+}
+
+.sigil .line {
+	position: absolute;
+	left: 0;
+	top: 5dp;
+	width: 380dp;
+	height: 1dp;
+	background-color: #00f0ff4d;
+}
+
+.sigil .gem {
+	position: absolute;
+	left: 0;
+	top: 1dp;
+	width: 9dp;
+	height: 9dp;
+	background-color: #00f0ff;
+	transform: rotate(45deg);
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* screens */
+
+.screen {
+	display: none;
+}
+
+.screen.shown {
+	display: block;
+	animation: 0.22s cubic-out 1 rise;
+}
+
+@keyframes rise {
+	from { opacity: 0; transform: translateY(10dp); }
+	to { opacity: 1; transform: translateY(0dp); }
+}
+
+.screen-label {
+	font-family: "Fira Mono";
+	font-size: 12dp;
+	letter-spacing: 4dp;
+	color: #5d677a;
+	text-transform: uppercase;
+	margin-bottom: 12dp;
+}
+
+/* the liturgy: numbered entries, a bar of light on hover, the text steps in */
+
+.item {
+	position: relative;
+	height: 50dp;
+	padding-left: 18dp;
+	margin-bottom: 4dp;
+	border-left: 2dp #ffffff00;
+	cursor: pointer;
+	transition: padding-left border-color background-color 0.16s cubic-out;
+}
+
+.item:hover {
+	padding-left: 30dp;
+	border-left: 2dp #00f0ff;
+	background-color: #00f0ff12;
+}
+
+.item:active {
+	background-color: #00f0ff30;
+}
+
+.item .num {
+	display: inline-block;
+	width: 44dp;
+	font-family: "Fira Mono";
+	font-size: 13dp;
+	color: #00f0ff8c;
+	vertical-align: middle;
+}
+
+.item .label {
+	display: inline-block;
+	font-weight: bold;
+	font-size: 25dp;
+	line-height: 50dp;
+	letter-spacing: 4dp;
+	color: #d6dbe5;
+	text-transform: uppercase;
+	vertical-align: middle;
+	transition: color 0.16s cubic-out;
+}
+
+.item:hover .label {
+	color: #ffffff;
+}
+
+.item .hint {
+	position: absolute;
+	right: 0;
+	top: 0;
+	line-height: 50dp;
+	font-size: 13dp;
+	color: #5d677a00;
+	transition: color 0.2s cubic-out;
+}
+
+.item:hover .hint {
+	color: #7c8598;
+}
+
+.item.primary .label {
+	color: #00f0ff;
+}
+
+.item.primary:hover .label {
+	color: #9ffaff;
+}
+
+.item.danger:hover {
+	border-left: 2dp #ff1e38;
+	background-color: #ff1e3814;
+}
+
+.item.danger:hover .label {
+	color: #ff5c6e;
+}
+
+.item.small {
+	height: 40dp;
+}
+
+.item.small .label {
+	font-size: 18dp;
+	line-height: 40dp;
+}
+
+.item.small .num {
+	font-size: 11dp;
+}
+
+.item.disabled {
+	cursor: arrow;
+	opacity: 0.32;
+}
+
+.item.disabled:hover {
+	padding-left: 18dp;
+	border-left: 2dp #ffffff00;
+	background-color: #00000000;
+}
+
+.gap {
+	height: 16dp;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* fields */
+
+.field {
+	margin-bottom: 14dp;
+}
+
+.field-label {
+	font-family: "Fira Mono";
+	font-size: 11dp;
+	letter-spacing: 3dp;
+	color: #6c768a;
+	text-transform: uppercase;
+	margin-bottom: 6dp;
+}
+
+input.text {
+	display: block;
+	width: 360dp;
+	height: 22dp;
+	padding: 9dp 12dp;
+	font-family: "Fira Mono";
+	font-size: 16dp;
+	color: #e8ecf4;
+	background-color: #0b0f17d8;
+	border: 1dp #2a303c;
+	border-left: 2dp #00f0ff66;
+	cursor: text;
+	transition: border-color background-color 0.15s cubic-out;
+}
+
+input.text:hover {
+	border-color: #3a4252;
+}
+
+input.text:focus {
+	background-color: #0e1420f0;
+	border-left: 2dp #00f0ff;
+}
+
+input.text selection {
+	background-color: #00f0ff55;
+	color: #ffffff;
+}
+
+/* the map reliquaries */
+
+.cards {
+	display: flex;
+	flex-direction: row;
+	margin-bottom: 10dp;
+}
+
+.card {
+	width: 170dp;
+	height: 64dp;
+	margin-right: 12dp;
+	padding: 10dp 14dp;
+	background-color: #0b0f17c0;
+	border: 1dp #2a303c;
+	cursor: pointer;
+	transition: border-color background-color 0.15s cubic-out;
+}
+
+.card:hover {
+	border-color: #4a5468;
+	background-color: #121823d8;
+}
+
+.card.selected {
+	border: 1dp #00f0ff;
+	background-color: #00f0ff14;
+}
+
+.card .card-title {
+	font-weight: bold;
+	font-size: 17dp;
+	letter-spacing: 3dp;
+	color: #e8ecf4;
+	text-transform: uppercase;
+}
+
+.card .card-sub {
+	margin-top: 6dp;
+	font-family: "Fira Mono";
+	font-size: 11dp;
+	color: #6c768a;
+}
+
+.card.selected .card-sub {
+	color: #00f0ffb0;
+}
+
+.card.disabled {
+	opacity: 0.35;
+	cursor: arrow;
+}
+
+.toggle-row {
+	display: flex;
+	flex-direction: row;
+	margin-bottom: 14dp;
+}
+
+.toggle {
+	padding: 9dp 18dp;
+	margin-right: 8dp;
+	font-family: "Fira Mono";
+	font-size: 13dp;
+	letter-spacing: 2dp;
+	text-transform: uppercase;
+	color: #8a94a6;
+	border: 1dp #2a303c;
+	cursor: pointer;
+	transition: color border-color background-color 0.15s cubic-out;
+}
+
+.toggle:hover {
+	color: #e8ecf4;
+	border-color: #4a5468;
+}
+
+.toggle.selected {
+	color: #04060b;
+	background-color: #00f0ff;
+	border-color: #00f0ff;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* sliders and checks, shared by host setup and the codex */
+
+.slider-row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	height: 30dp;
+}
+
+input.range {
+	width: 300dp;
+	height: 18dp;
+	cursor: pointer;
+}
+
+input.range slidertrack {
+	margin-top: 8dp;
+	height: 2dp;
+	background-color: #2a303c;
+}
+
+input.range sliderbar {
+	width: 14dp;
+	height: 14dp;
+	margin-top: 2dp;
+	background-color: #04060b;
+	border: 2dp #00f0ff;
+	transform: rotate(45deg);
+	transition: background-color 0.12s cubic-out;
+}
+
+input.range sliderbar:hover, input.range sliderbar:active {
+	background-color: #00f0ff;
+}
+
+input.range sliderarrowdec, input.range sliderarrowinc {
+	display: none;
+}
+
+.value {
+	width: 70dp;
+	margin-left: 18dp;
+	font-family: "Fira Mono";
+	font-size: 15dp;
+	color: #00f0ff;
+	text-align: right;
+}
+
+input.checkbox {
+	width: 16dp;
+	height: 16dp;
+	border: 1dp #4a5468;
+	background-color: #0b0f17;
+	cursor: pointer;
+	transform: rotate(45deg);
+	transition: background-color border-color 0.12s cubic-out;
+}
+
+input.checkbox:hover {
+	border-color: #00f0ff;
+}
+
+input.checkbox:checked {
+	background-color: #00f0ff;
+	border-color: #00f0ff;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* status text for the network screens */
+
+.status {
+	font-weight: bold;
+	font-size: 22dp;
+	letter-spacing: 3dp;
+	color: #00f0ff;
+	text-transform: uppercase;
+	margin-bottom: 14dp;
+}
+
+.note {
+	font-size: 13dp;
+	color: #6c768a;
+	margin-bottom: 12dp;
+	width: 420dp;
+}
+
+.listing {
+	margin-bottom: 16dp;
+	font-family: "Fira Mono";
+	font-size: 15dp;
+	color: #e8ecf4;
+	line-height: 24dp;
+}
+
+.listing .dim {
+	color: #6c768a;
+}
+
+.error-text {
+	font-size: 16dp;
+	color: #ff5c6e;
+	margin-bottom: 18dp;
+	width: 420dp;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/* the codex: settings as an inscribed tablet on the right */
+
+#codex {
+	display: none;
+	position: absolute;
+	right: 7%;
+	top: 8%;
+	width: 640dp;
+	height: 84%;
+	background-color: #090c13ee;
+	border: 1dp #1e2430;
+	border-left: 2dp #00f0ff;
+	flex-direction: column;
+}
+
+#codex.shown {
+	display: flex;
+	animation: 0.24s cubic-out 1 rise;
+}
+
+.corner {
+	position: absolute;
+	width: 16dp;
+	height: 16dp;
+}
+
+.corner.tl { left: -2dp; top: -1dp; border-top: 2dp #00f0ff; border-left: 2dp #00f0ff; }
+.corner.tr { right: -1dp; top: -1dp; border-top: 2dp #00f0ff80; border-right: 2dp #00f0ff80; }
+.corner.bl { left: -2dp; bottom: -1dp; border-bottom: 2dp #00f0ff; border-left: 2dp #00f0ff; }
+.corner.br { right: -1dp; bottom: -1dp; border-bottom: 2dp #00f0ff80; border-right: 2dp #00f0ff80; }
+
+#codex-head {
+	padding: 26dp 34dp 16dp 34dp;
+	border-bottom: 1dp #1e2430;
+}
+
+#codex-title {
+	font-weight: bold;
+	font-size: 34dp;
+	letter-spacing: 9dp;
+	color: #e8ecf4;
+	text-transform: uppercase;
+}
+
+#codex-body {
+	flex: 1;
+	padding: 6dp 34dp 10dp 34dp;
+	overflow-y: auto;
+}
+
+.section {
+	margin-top: 22dp;
+}
+
+.section-head {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin-bottom: 12dp;
+}
+
+.numeral {
+	width: 46dp;
+	font-family: "Fira Mono";
+	font-size: 13dp;
+	color: #00f0ff;
+	letter-spacing: 2dp;
+}
+
+.section-name {
+	font-weight: bold;
+	font-size: 19dp;
+	letter-spacing: 6dp;
+	color: #e8ecf4;
+	text-transform: uppercase;
+}
+
+.section-sub {
+	margin-left: 14dp;
+	font-size: 13dp;
+	color: #5d677a;
+}
+
+.row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	height: 38dp;
+	padding-left: 46dp;
+	border-bottom: 1dp #141924;
+}
+
+.row-label {
+	width: 170dp;
+	font-size: 15dp;
+	color: #aab2c2;
+}
+
+.row-check {
+	margin-left: 4dp;
+}
+
+/* rebinding: the key reads like an engraved seal, it breathes while it listens */
+
+.binds {
+	padding-left: 46dp;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+}
+
+.bind {
+	width: 236dp;
+	height: 34dp;
+	margin-right: 12dp;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	border-bottom: 1dp #141924;
+}
+
+.bind-label {
+	width: 128dp;
+	font-size: 14dp;
+	color: #aab2c2;
+}
+
+.key {
+	width: 96dp;
+	height: 24dp;
+	line-height: 24dp;
+	font-family: "Fira Mono";
+	font-size: 13dp;
+	text-align: center;
+	color: #e8ecf4;
+	background-color: #0e131d;
+	border: 1dp #2a303c;
+	cursor: pointer;
+	transition: border-color color 0.12s cubic-out;
+}
+
+.key:hover {
+	border-color: #00f0ff;
+	color: #ffffff;
+}
+
+.key.listening {
+	color: #04060b;
+	background-color: #00f0ff;
+	border-color: #00f0ff;
+	animation: 0.9s sine-in-out infinite alternate breathe;
+}
+
+.key.swapped {
+	border-color: #ff1e38;
+}
+
+@keyframes breathe {
+	from { background-color: #00f0ff; }
+	to { background-color: #007d86; }
+}
+
+#codex-foot {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 14dp 34dp 18dp 34dp;
+	border-top: 1dp #1e2430;
+}
+
+.foot-note {
+	font-family: "Fira Mono";
+	font-size: 11dp;
+	letter-spacing: 2dp;
+	color: #4d5668;
+	text-transform: uppercase;
+}
+
+.foot-buttons {
+	display: flex;
+	flex-direction: row;
+}
+
+.button {
+	padding: 10dp 22dp;
+	margin-left: 10dp;
+	font-family: "Fira Mono";
+	font-size: 13dp;
+	letter-spacing: 3dp;
+	text-transform: uppercase;
+	color: #c9cfdb;
+	border: 1dp #2a303c;
+	cursor: pointer;
+	transition: color border-color background-color 0.15s cubic-out;
+}
+
+.button:hover {
+	color: #ffffff;
+	border-color: #4a5468;
+	background-color: #ffffff08;
+}
+
+.button.primary {
+	color: #04060b;
+	background-color: #00f0ff;
+	border-color: #00f0ff;
+}
+
+.button.primary:hover {
+	background-color: #7ff7ff;
+}
+
+.button.danger:hover {
+	color: #ff5c6e;
+	border-color: #ff1e38;
+}
+
+scrollbarvertical {
+	width: 6dp;
+	margin-left: 4dp;
+}
+
+scrollbarvertical slidertrack {
+	background-color: #ffffff08;
+}
+
+scrollbarvertical sliderbar {
+	background-color: #00f0ff55;
+	min-height: 30dp;
+}
+
+scrollbarvertical sliderarrowdec, scrollbarvertical sliderarrowinc {
+	width: 0;
+	height: 0;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+
+#footer {
+	position: absolute;
+	left: 104dp;
+	bottom: 26dp;
+	font-family: "Fira Mono";
+	font-size: 11dp;
+	letter-spacing: 3dp;
+	color: #3d4556;
+	text-transform: uppercase;
+}
+
+body.in-match #footer, body.in-match .tagline {
+	display: none;
+}

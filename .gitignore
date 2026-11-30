@@ -1,0 +1,15 @@
+build/
+.xmake/
+.oxeditor/
+**/bin/
+**/obj/
+*.sln
+compile_commands.json
+.cache/
+vsxmake*/
+Assets/.cooked/
+Assets/Maps/*.bsp
+.claude/settings.local.json
+.run/
+*.blend1
+logs/
